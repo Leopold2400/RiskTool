@@ -1,84 +1,39 @@
+"""Reproducible GBM simulation and European call valuation (years, decimals)."""
 import numpy as np
-import matplotlib.pyplot as plt
-from numpy.random import randn
+from scipy.stats import norm
 
 
-
-default_m  = 0.0001
-default_p  = 0.1
-default_v  = 0.001
-default_S0 = 10
-default_h0 = 0
-default_K = 200.3
-default_n = 11
-default_b = 0.93
-
-def simulate_asset_price_path(m=default_m, s0=default_S0, h0=default_h0, n=default_n, p=default_p, v=default_v):
-    s = np.empty(n+1)
-    s[0] = np.log(s0)
-
-    h = h0
-    for t in range(n):
-        s[t+1] = s[t] + m + np.exp(h) * randn()
-        h = p * h + v * randn()
-
-    return np.exp(s)
+def simulate_asset_price_path(spot=100., drift=.05, volatility=.2, maturity=1.,
+                              steps=252, simulations=1000, seed=42):
+    """Return paths of shape (simulations, steps+1); drift is annual price drift."""
+    if not np.isfinite([spot, drift, volatility, maturity]).all() or spot <= 0 or volatility < 0 or maturity <= 0 or steps < 1 or simulations < 1:
+        raise ValueError("Invalid simulation parameters")
+    dt = maturity / steps
+    z = np.random.default_rng(seed).standard_normal((simulations, steps))
+    increments = (drift - volatility**2 / 2) * dt + volatility * np.sqrt(dt) * z
+    return spot * np.exp(np.column_stack((np.zeros(simulations), increments.cumsum(axis=1))))
 
 
-fig, axes = plt.subplots(2, 1)
-
-titles = 'log paths', 'paths'
-transforms = np.log, lambda x: x
-for ax, transform, title in zip(axes, transforms, titles):
-    for i in range(50):
-        path = simulate_asset_price_path()
-        ax.plot(transform(path))
-    ax.set_title(title)
-
-fig.tight_layout()
-plt.show()
-
-
-def compute_call_price(β=default_b,
-                       μ=default_m,
-                       S0=default_S0,
-                       h0=default_h0,
-                       K=default_K,
-                       n=default_n,
-                       ρ=default_p,
-                       ν=default_v,
-                       M=10_000):
-    current_sum = 0.0
-    # For each sample path
-    for m in range(M):
-        s = np.log(S0)
-        h = h0
-        # Simulate forward in time
-        for t in range(n):
-            s = s + μ + np.exp(h) * randn()
-            h = ρ * h + ν * randn()
-        # And add the value max{S_n - K, 0} to current_sum
-        current_sum += np.maximum(np.exp(s) - K, 0)
-
-    return β**n * current_sum / M
-
-print(compute_call_price())
+def compute_call_price(spot=100., strike=100., maturity=1., risk_free_rate=.035,
+                       volatility=.2, simulations=100000, seed=42):
+    """Risk-neutral price, standard error and approximate 95% confidence interval."""
+    if not np.isfinite([strike, risk_free_rate]).all() or strike <= 0 or simulations < 2:
+        raise ValueError("Invalid option parameters")
+    terminal = simulate_asset_price_path(spot, risk_free_rate, volatility, maturity,
+                                         1, simulations, seed)[:, -1]
+    payoff = np.exp(-risk_free_rate * maturity) * np.maximum(terminal - strike, 0)
+    price = float(payoff.mean())
+    se = float(payoff.std(ddof=1) / np.sqrt(simulations))
+    return dict(price=price, standard_error=se, ci_lower=max(0., price-1.96*se),
+                ci_upper=price+1.96*se)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+def black_scholes_call(spot, strike, maturity, risk_free_rate, volatility):
+    """Analytic European call, no dividends, continuous discounting."""
+    if not np.isfinite([spot, strike, maturity, risk_free_rate, volatility]).all() or min(spot, strike, maturity) <= 0 or volatility < 0:
+        raise ValueError("Invalid option parameters")
+    discounted_strike = strike * np.exp(-risk_free_rate*maturity)
+    if volatility == 0:
+        return max(spot-discounted_strike, 0.)
+    d1 = (np.log(spot/strike)+(risk_free_rate+volatility**2/2)*maturity)/(volatility*np.sqrt(maturity))
+    return spot*norm.cdf(d1)-discounted_strike*norm.cdf(d1-volatility*np.sqrt(maturity))
