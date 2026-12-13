@@ -1,6 +1,7 @@
 """Streamlit interface: run with streamlit run app.py."""
 import numpy as np
 import streamlit as st
+from portfolio.dashboard import workbench
 from RiskPortfolio import DEFAULT_TICKERS, load_prices, daily_returns, optimize_portfolio, walk_forward
 from risk_metrics import metrics, simulate_portfolio, tail_risk
 from MonteCarlo import compute_call_price, black_scholes_call
@@ -8,7 +9,7 @@ from MonteCarlo import compute_call_price, black_scholes_call
 st.set_page_config(page_title="RiskTool", layout="wide")
 st.title("RiskTool | Financial Risk Analytics")
 st.caption("Research prototype. Historical estimates are not forecasts.")
-portfolio, options = st.tabs(["Portfolio risk","Option pricing"])
+portfolio, allocation, options = st.tabs(["Portfolio risk","Rebalancing","Option pricing"])
 
 @st.cache_data(ttl=3600)
 def cached_prices(tickers,start,end):
@@ -56,3 +57,6 @@ with options:
     if st.button("Price call"):
         st.write(compute_call_price(spot,strike,maturity,r,vol))
         st.metric("Black-Scholes reference",f"{black_scholes_call(spot,strike,maturity,r,vol):.4f}")
+
+with allocation:
+    workbench()
