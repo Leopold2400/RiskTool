@@ -1,0 +1,134 @@
+[
+  {
+    "ticker":"MSFT",
+    "quarter":"2015Q3",
+    "event_date":"2015-04-24T00:00:00.000",
+    "transcript":"Revenue was $21.7 billion, up six percent, and nine percent in constant currency. Gross Margin grew one percent, and four percent in constant currency.",
+    "source":"https:\/\/cdn-dynmedia-1.microsoft.com\/is\/content\/microsoftcorp\/TranscriptFY15Q3",
+    "revision":"0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "sentences":[
+      {
+        "sentence":"Revenue was $21.7 billion, up six percent, and nine percent in constant currency.",
+        "positive":0.897672176361084,
+        "negative":0.012238047085702,
+        "neutral":0.090089812874794,
+        "label":"positive",
+        "score":0.885434150695801,
+        "topics":[
+          "Market & FX"
+        ]
+      },
+      {
+        "sentence":"Gross Margin grew one percent, and four percent in constant currency.",
+        "positive":0.86938339471817,
+        "negative":0.01072680298239,
+        "neutral":0.119889833033085,
+        "label":"positive",
+        "score":0.858656585216522,
+        "topics":[
+          "Profitability",
+          "Market & FX"
+        ]
+      }
+    ]
+  },
+  {
+    "ticker":"MSFT",
+    "quarter":"2015Q4",
+    "event_date":"2015-07-22T00:00:00.000",
+    "transcript":"Revenue was $22.2 billion, down five percent, and down two percent in constant currency. Total gross margin declined seven percent and three percent in constant currency.",
+    "source":"https:\/\/cdn-dynmedia-1.microsoft.com\/is\/content\/microsoftcorp\/TranscriptFY15Q4",
+    "revision":"0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "sentences":[
+      {
+        "sentence":"Revenue was $22.2 billion, down five percent, and down two percent in constant currency.",
+        "positive":0.007553713396192,
+        "negative":0.974904775619507,
+        "neutral":0.017541516572237,
+        "label":"negative",
+        "score":-0.967351078987122,
+        "topics":[
+          "Market & FX"
+        ]
+      },
+      {
+        "sentence":"Total gross margin declined seven percent and three percent in constant currency.",
+        "positive":0.008284491486847,
+        "negative":0.974318087100983,
+        "neutral":0.017397437244654,
+        "label":"negative",
+        "score":-0.966033577919006,
+        "topics":[
+          "Profitability",
+          "Market & FX"
+        ]
+      }
+    ]
+  },
+  {
+    "ticker":"MSFT",
+    "quarter":"2016Q1",
+    "event_date":"2015-10-23T00:00:00.000",
+    "transcript":"This quarter, revenue was $21.7 billion, down 7 percent, and 2 percent in constant currency, primarily due to the changes we’ve made in our phone business. Gross margin declined by 3 percent, but was up 3 percent in constant currency.",
+    "source":"https:\/\/cdn-dynmedia-1.microsoft.com\/is\/content\/microsoftcorp\/TranscriptFY16Q1",
+    "revision":"0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "sentences":[
+      {
+        "sentence":"This quarter, revenue was $21.7 billion, down 7 percent, and 2 percent in constant currency, primarily due to the changes we’ve made in our phone business.",
+        "positive":0.009431838989258,
+        "negative":0.972207427024841,
+        "neutral":0.01836072281003,
+        "label":"negative",
+        "score":-0.962775588035584,
+        "topics":[
+          "Market & FX"
+        ]
+      },
+      {
+        "sentence":"Gross margin declined by 3 percent, but was up 3 percent in constant currency.",
+        "positive":0.12848062813282,
+        "negative":0.850510478019714,
+        "neutral":0.021008845418692,
+        "label":"negative",
+        "score":-0.722029864788055,
+        "topics":[
+          "Profitability",
+          "Market & FX"
+        ]
+      }
+    ]
+  },
+  {
+    "ticker":"MSFT",
+    "quarter":"2016Q2",
+    "event_date":"2016-01-29T00:00:00.000",
+    "transcript":"This quarter, revenue was 25.7 billion dollars, down 2 percent and up 3 percent in constant currency. Gross margin declined slightly but was up 5 percent in constant currency.",
+    "source":"https:\/\/cdn-dynmedia-1.microsoft.com\/is\/content\/microsoftcorp\/TranscriptFY16Q2",
+    "revision":"0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "sentences":[
+      {
+        "sentence":"This quarter, revenue was 25.7 billion dollars, down 2 percent and up 3 percent in constant currency.",
+        "positive":0.009224538691342,
+        "negative":0.974390983581543,
+        "neutral":0.016384428367019,
+        "label":"negative",
+        "score":-0.965166449546814,
+        "topics":[
+          "Market & FX"
+        ]
+      },
+      {
+        "sentence":"Gross margin declined slightly but was up 5 percent in constant currency.",
+        "positive":0.630041241645813,
+        "negative":0.337568044662476,
+        "neutral":0.032390661537647,
+        "label":"positive",
+        "score":0.292473196983337,
+        "topics":[
+          "Profitability",
+          "Market & FX"
+        ]
+      }
+    ]
+  }
+]

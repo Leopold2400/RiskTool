@@ -2,7 +2,18 @@
 
 A Python research prototype for portfolio optimization, financial risk measurement and European option valuation.
 
-## Quick start
+## Earnings Intelligence
+
+[Open the setup and methodology guide](earnings/README.md) for the separate FinBERT and event-study dashboard. Run from the repository root in an activated Python 3.12 environment.
+
+```bash
+python -m pip install -r earnings/requirements.txt
+python -m streamlit run earnings_app.py
+```
+
+The bundled example uses Microsoft earnings-call excerpts and historical MSFT and S&P 500 closes. It runs without a model download.
+
+## Portfolio and options quick start
 
 Requires Python 3.10+.
 
