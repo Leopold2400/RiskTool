@@ -2,6 +2,18 @@
 
 A Python research prototype for portfolio optimization, financial risk measurement and European option valuation.
 
+## Financial Statement Intelligence
+
+[Open the guide, source references and financial assumptions](statements/README.md). Use Python 3.11+ in an activated environment at the repository root.
+
+```bash
+python -m pip install -r statements/requirements.txt
+python -m streamlit run statements_app.py
+python -m pytest -q statements/tests
+```
+
+Compare annual SEC Company Facts and manually verified PDF rows. Inspect statements, ratios, accounting checks, Altman Z-Score inputs and DCF sensitivity, then export an Excel workbook with source references. The initial Apple and Microsoft examples work offline.
+
 ## Earnings Intelligence
 
 [Open the setup and methodology guide](earnings/README.md) for the separate FinBERT and event-study dashboard. Run from the repository root in an activated Python 3.12 environment.
@@ -69,7 +81,7 @@ print(plan.trades, history.returns.tail(), history.ledger.tail())
 | `portfolio/dashboard.py` | Streamlit workbench and Plotly views inside `app.py` |
 | `risk_metrics.py` | Existing risk measures and Monte Carlo portfolio simulation |
 
-Run `python -m pytest -q tests` for portfolio and pricing tests. To include Earnings Intelligence, install both requirements files and run `python -m pytest -q`. Tests use offline examples, analytical cases and controlled perturbations of future observations.
+Run `python -m pytest -q tests` for portfolio and pricing tests. To include all three applications, install the root, earnings and statements requirements files and run `python -m pytest -q`. Tests use offline examples, analytical cases and controlled perturbations of future observations.
 
 ## Features
 
